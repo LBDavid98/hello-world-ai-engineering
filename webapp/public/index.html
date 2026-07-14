@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="A two-tab Python and JavaScript playground. All code runs in your browser — nothing is sent to a server.">
+  <title>The Hello Room · hello world, twice</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body data-lang="python">
+
+  <header class="site-head">
+    <div>
+      <p class="eyebrow">assignment 1 · jhu ai engineering</p>
+      <h1 class="wordmark">The Hello Room</h1>
+    </div>
+    <p class="byline">David · <span class="handle">@LBDavid98</span></p>
+  </header>
+
+  <nav class="tabbar">
+    <div role="tablist" aria-label="Language" class="tabs">
+      <button class="tab" role="tab" data-lang="python" aria-selected="true" aria-controls="editor-panel">[ python ]</button>
+      <button class="tab" role="tab" data-lang="javascript" aria-selected="false" aria-controls="editor-panel">[ javascript ]</button>
+    </div>
+    <span class="tab-hint">cmd/ctrl + enter runs</span>
+    <div class="actions">
+      <button id="reset" class="btn btn-ghost">Reset</button>
+      <button id="run" class="btn btn-run">Run ▸</button>
+    </div>
+  </nav>
+
+  <main class="room">
+    <section id="editor-panel" class="pane pane-editor" role="tabpanel" aria-labelledby="editor-label">
+      <label class="pane-label" for="editor" id="editor-label">hello.py</label>
+      <textarea id="editor" wrap="off" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off"></textarea>
+    </section>
+    <section class="pane pane-terminal" aria-label="Output terminal">
+      <p class="pane-label">output</p>
+      <div id="terminal" role="log" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer class="statusbar">
+    <span id="status-js">js: ready</span>
+    <span id="status-py">python: waking runtime…</span>
+    <span>sandbox: your browser only — no code leaves this page</span>
+  </footer>
+
+</body>
+</html>
