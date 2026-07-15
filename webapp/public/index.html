@@ -3,14 +3,28 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Content Security Policy for the page. Everything must come from this
+       site's own origin — no third-party scripts, no inline script, and
+       notably NO eval on the page. The two runner workers get their own,
+       looser policy (eval + the Pyodide CDN) via HTTP headers when served
+       by nginx — see webapp/nginx.conf. This meta tag exists so the same
+       protections also apply on GitHub Pages, which cannot send custom
+       response headers. -->
   <meta http-equiv="Content-Security-Policy"
         content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+
   <meta name="description" content="A two-tab Python and JavaScript playground. All code runs in your browser — nothing is sent to a server.">
   <title>The Hello Room · hello world, twice</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
+  <!-- defer: run app.js only after the DOM below exists, since it grabs
+       elements by id at load time. -->
   <script src="app.js" defer></script>
 </head>
+
+<!-- data-lang mirrors the active tab; styles.css uses it for the
+     per-language accent color. app.js keeps it in sync on tab switch. -->
 <body data-lang="python">
 
   <header class="site-head">
@@ -21,6 +35,8 @@
     <p class="byline">David · <span class="handle">@LBDavid98</span></p>
   </header>
 
+  <!-- Tab bar: language switcher (styled as MUD exits), keyboard hint, and
+       the two actions. Both tabs drive the single editor panel below. -->
   <nav class="tabbar">
     <div role="tablist" aria-label="Language" class="tabs">
       <button class="tab" role="tab" data-lang="python" aria-selected="true" aria-controls="editor-panel">[ python ]</button>
@@ -33,17 +49,29 @@
     </div>
   </nav>
 
+  <!-- The room: editor on the left, terminal on the right (stacked on
+       small screens). There is one editor shared by both tabs; app.js
+       swaps its contents and keeps a separate buffer per language. -->
   <main class="room">
     <section id="editor-panel" class="pane pane-editor" role="tabpanel" aria-labelledby="editor-label">
       <label class="pane-label" for="editor" id="editor-label">hello.py</label>
+      <!-- wrap="off": code scrolls horizontally instead of soft-wrapping
+           mid-statement. The autocomplete/spellcheck attributes stop
+           browsers from "correcting" source code. -->
       <textarea id="editor" wrap="off" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off"></textarea>
     </section>
+
     <section class="pane pane-terminal" aria-label="Output terminal">
       <p class="pane-label">output</p>
+      <!-- aria-live lets screen readers announce new output as it arrives;
+           app.js appends one div per line and keeps it scrolled to the
+           bottom. -->
       <div id="terminal" role="log" aria-live="polite"></div>
     </section>
   </main>
 
+  <!-- Status bar, a nod to the TinTin++ split line. The python segment is
+       updated by app.js as the Pyodide runtime loads. -->
   <footer class="statusbar">
     <span id="status-js">js: ready</span>
     <span id="status-py">python: waking runtime…</span>

@@ -66,5 +66,5 @@ Then open <http://localhost:8080>.
 
 ## CI/CD
 
-- `.github/workflows/pages.yml` — deploys `webapp/public/` to GitHub Pages on every push to `main`.
+- `.github/workflows/pages.yml` — verifies the playground's pre-loaded samples still match `hello.py`/`hello.js` (`tests/check-samples.mjs`), then deploys `webapp/public/` to GitHub Pages on every push to `main`.
 - `.github/workflows/docker.yml` — builds the Docker image (amd64 + arm64) and publishes it to GHCR.

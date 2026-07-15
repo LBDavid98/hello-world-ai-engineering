@@ -1,10 +1,16 @@
+# Builds the Docker image and publishes it to GitHub Container Registry
+# (ghcr.io) on every push to main. GitHub hosts the *image*; the live site
+# itself is served by GitHub Pages (see pages.yml). Anyone can then run
+# the container:  docker run -p 8080:8080 ghcr.io/lbdavid98/<repo>:latest
 name: Publish Docker image to GHCR
 
 on:
   push:
     branches: [main]
-  workflow_dispatch:
+  workflow_dispatch: # allow manual rebuilds from the Actions tab
 
+# packages: write lets the workflow's built-in GITHUB_TOKEN push to ghcr.io
+# — no personal access token or secret setup needed.
 permissions:
   contents: read
   packages: write
@@ -15,10 +21,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      # ghcr.io requires a lowercase image name; the repo owner is LBDavid98.
+      # ghcr.io only accepts lowercase image names, but the repo owner is
+      # "LBDavid98" — ${GITHUB_REPOSITORY,,} is bash for "lowercase it".
       - name: Compute image name
         run: echo "IMAGE=ghcr.io/${GITHUB_REPOSITORY,,}" >> "$GITHUB_ENV"
 
+      # QEMU + buildx enable cross-building the arm64 variant on GitHub's
+      # amd64 runners, so the image also runs natively on Apple Silicon
+      # and other ARM machines.
       - uses: docker/setup-qemu-action@v3
       - uses: docker/setup-buildx-action@v3
 
@@ -28,6 +38,8 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
+      # Tag every build twice: :latest for humans, :<commit sha> so any
+      # image can be traced back to (and re-pulled at) its exact source.
       - uses: docker/build-push-action@v6
         with:
           context: webapp

@@ -1,5 +1,9 @@
 // Assignment 1 — Hello World with personal flair (JHU AI Engineering).
+//
+// Run locally with `node hello.js`, or live in the browser playground
+// linked from the README (where this exact file is pre-loaded).
 
+// Used in the template-literal greeting below — swap it to introduce yourself.
 const NAME = "David";
 
 function main() {

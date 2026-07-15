@@ -1,15 +1,21 @@
+# Deploys the playground to GitHub Pages on every push to main.
+# The app is static files only, so "deploy" means uploading webapp/public/
+# as-is — there is no build step to run first.
 name: Deploy playground to GitHub Pages
 
 on:
   push:
     branches: [main]
-  workflow_dispatch:
+  workflow_dispatch: # allow manual re-deploys from the Actions tab
 
+# The minimum permissions Pages deployment needs: id-token lets the deploy
+# action prove its identity to the Pages service (OIDC).
 permissions:
   contents: read
   pages: write
   id-token: write
 
+# Never run two deploys at once; a newer push supersedes an in-flight one.
 concurrency:
   group: pages
   cancel-in-progress: true
@@ -22,6 +28,12 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+
+      # Fail the deploy if the playground's pre-loaded editor samples have
+      # drifted from the real hello.py / hello.js at the repo root.
+      - name: Check pre-loaded samples match the scripts
+        run: node tests/check-samples.mjs
+
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

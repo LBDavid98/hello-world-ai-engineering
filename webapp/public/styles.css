@@ -1,6 +1,11 @@
-/* The Hello Room — a MUD room for two consoles.
-   Palette: midnight harbor blue, torch amber, lamplight paper. */
+/* ===========================================================================
+   The Hello Room — styles.
+   A MUD room for two consoles: midnight harbor blue, torch amber, and
+   lamplight paper, set in IBM Plex Mono with a Bricolage Grotesque wordmark.
+   ======================================================================== */
 
+/* Fonts are self-hosted (latin subsets only, ~43 KB total) so the CSP can
+   stay locked to font-src 'self' — no requests to Google Fonts at runtime. */
 @font-face {
   font-family: "Bricolage Grotesque";
   src: url("fonts/bricolage-grotesque-700.woff2") format("woff2");
@@ -23,17 +28,20 @@
   font-display: swap;
 }
 
+/* Design tokens. Every color below derives from these; nothing else in the
+   file introduces a new hex value. The two language hues appear only as
+   the active tab's 2px underline — the amber stays the single accent. */
 :root {
-  --bg: #101623;
-  --panel: #151d2c;
-  --terminal: #0b101b;
-  --line: #26324a;
-  --text: #e6e4da;
-  --muted: #8b95a7;
-  --amber: #f0a43c;
-  --python: #64a8ff;
-  --javascript: #ffd75e;
-  --error: #ff7a6b;
+  --bg: #101623;          /* page background: midnight harbor            */
+  --panel: #151d2c;       /* raised surfaces: editor, tab bar, status bar */
+  --terminal: #0b101b;    /* terminal pane, darkest surface               */
+  --line: #26324a;        /* hairline borders                             */
+  --text: #e6e4da;        /* lamplight paper                              */
+  --muted: #8b95a7;       /* secondary text, narration                    */
+  --amber: #f0a43c;       /* torch amber — the one accent                 */
+  --python: #64a8ff;      /* python tab underline                         */
+  --javascript: #ffd75e;  /* javascript tab underline                     */
+  --error: #ff7a6b;       /* stderr / watchdog messages                   */
   --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   --display: "Bricolage Grotesque", "IBM Plex Mono", sans-serif;
 }
@@ -41,6 +49,9 @@
 * { box-sizing: border-box; }
 html, body { margin: 0; }
 
+/* The page is a full-height column — header, tab bar, the room (which
+   flexes to fill), status bar — so the footer hugs the bottom even before
+   any output exists. */
 body {
   min-height: 100vh;
   display: flex;
@@ -76,6 +87,8 @@ body {
   line-height: 1.1;
   letter-spacing: 0.01em;
 }
+/* The wordmark ends in a terminal cursor — a small echo of the blinking
+   block in the output pane. */
 .wordmark::after { content: "_"; color: var(--amber); }
 .byline { margin: 0; color: var(--muted); font-size: 0.8rem; }
 .byline .handle { color: var(--amber); }
@@ -99,10 +112,14 @@ body {
   color: var(--muted);
   padding: 0.35rem 0.6rem;
   cursor: pointer;
+  /* Reserve the underline slot even when inactive so switching tabs never
+     shifts the layout. */
   border-bottom: 2px solid transparent;
 }
 .tab:hover { color: var(--text); }
 .tab[aria-selected="true"] { color: var(--text); }
+/* The active tab's underline takes its language's hue — the selected state
+   lives in aria-selected, so styling and accessibility can't drift apart. */
 .tab[aria-selected="true"][data-lang="python"] { border-bottom-color: var(--python); }
 .tab[aria-selected="true"][data-lang="javascript"] { border-bottom-color: var(--javascript); }
 .tab-hint { color: var(--muted); font-size: 0.72rem; }
@@ -126,6 +143,7 @@ body {
   font-weight: 600;
 }
 .btn-run:hover:not(:disabled) { filter: brightness(1.08); }
+/* Disabled = a run is in flight (app.js allows one at a time). */
 .btn-run:disabled { opacity: 0.45; cursor: default; }
 
 .tab:focus-visible, .btn:focus-visible, #editor:focus-visible {
@@ -137,6 +155,8 @@ body {
 .room {
   flex: 1;
   display: grid;
+  /* minmax(0, …) lets each pane shrink below its content width, so long
+     code lines scroll inside their pane instead of widening the page. */
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   min-height: 0;
 }
@@ -157,7 +177,7 @@ body {
   min-height: 340px;
   border: 0;
   resize: none;
-  outline-offset: -2px;
+  outline-offset: -2px; /* keep the focus ring inside the borderless pane */
   background: var(--panel);
   color: var(--text);
   caret-color: var(--amber);
@@ -176,19 +196,26 @@ body {
   font-size: 13.5px;
   line-height: 1.7;
 }
-/* Wrapped continuations hang-indent 2ch so each logical line reads as one. */
+
+/* One .t-line per logical output line (see printLine in app.js). Long
+   lines soft-wrap, and the 2ch hanging indent makes wrapped continuations
+   visually distinct from new lines — like a real terminal transcript. */
 .t-line {
   white-space: pre-wrap;
   overflow-wrap: break-word;
   padding-left: 2ch;
   text-indent: -2ch;
 }
+/* Line kinds, mapped from the worker message protocol:
+   room = title, sys = narration, cmd = echoed command,
+   out = stdout, err = stderr. */
 .t-room { color: var(--amber); font-weight: 600; }
 .t-sys  { color: var(--muted); }
 .t-cmd  { color: var(--amber); }
 .t-out  { color: var(--text); }
 .t-err  { color: var(--error); }
 
+/* The resting block cursor after the last line of output. */
 #terminal::after {
   content: "█";
   color: var(--amber);
@@ -212,7 +239,7 @@ body {
 }
 .statusbar span::before { content: "· "; color: var(--amber); }
 
-/* ---- small screens ---- */
+/* ---- small screens: stack the panes, tighten the gutters ---- */
 @media (max-width: 860px) {
   .room { grid-template-columns: minmax(0, 1fr); }
   .pane-editor { border-right: 0; border-bottom: 1px solid var(--line); }
