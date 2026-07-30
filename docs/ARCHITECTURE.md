@@ -281,18 +281,31 @@ Explained in §5.
 `app.js`, because a website with no server cannot read files off a disk while
 someone is browsing. Same for `hello.js`.
 
-Duplication like this normally rots. Someone improves the real file, forgets
-the copy, and the website quietly shows an outdated version — no error, no
-warning, just wrong.
+The two versions are also deliberately *not* identical. The real files carry
+thorough explanatory comments for anyone reading them on GitHub. But those
+comments outnumber the actual instructions several times over, and dropping
+them into the website's editor panel pushes the real program off the bottom of
+the screen — a visitor arrives, sees a wall of prose, and never sees the
+greeting that is the whole point. So the editor gets the same code with the
+comments removed.
 
-`tests/check-samples.mjs` closes that gap. It reads the real files, extracts
-the copies out of `app.js`, and compares them character for character. The
-publishing workflow runs it *before* deploying, so a mismatch stops the
-deploy rather than shipping. Run it yourself any time with:
+Duplication like this normally rots, and *intentionally different* duplication
+rots invisibly, because you can no longer tell a deliberate difference from a
+forgotten update. Someone improves the real file, forgets the copy, and the
+website quietly shows an outdated version — no error, no warning, just wrong.
+
+`tests/check-samples.mjs` closes that gap by owning the difference rather than
+tolerating it. The rule for what counts as a comment lives in that one file,
+and it does two jobs with it:
 
 ```sh
-node tests/check-samples.mjs
+node tests/check-samples.mjs          # check: is the copy in app.js current?
+node tests/check-samples.mjs --write  # regenerate the copy from the real files
 ```
+
+Because the copies are *generated* by the same rule that verifies them, they
+cannot drift by hand. The publishing workflow runs the check form *before*
+deploying, so a stale copy stops the deploy instead of shipping.
 
 This is a small example of a broader engineering habit: when you accept a
 compromise, add something automatic that notices if the compromise breaks.

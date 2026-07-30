@@ -1,7 +1,8 @@
 // Assignment 1 — Hello World with personal flair (JHU AI Engineering).
 //
-// Run locally with `node hello.js`, or live in the browser playground
-// linked from the README (where this exact file is pre-loaded).
+// Run locally with `node hello.js`, or live in the browser playground linked
+// from the README, which pre-loads this code into its editor with the comments
+// stripped out — so the program is visible without scrolling.
 //
 // Lines beginning with // are comments — JavaScript ignores them completely.
 

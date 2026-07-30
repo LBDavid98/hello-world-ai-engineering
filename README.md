@@ -68,5 +68,12 @@ Then open <http://localhost:8080>.
 
 ## CI/CD
 
-- `.github/workflows/pages.yml` — verifies the playground's pre-loaded samples still match `hello.py`/`hello.js` (`tests/check-samples.mjs`), then deploys `webapp/public/` to GitHub Pages on every push to `main`.
+- `.github/workflows/pages.yml` — verifies the playground's pre-loaded samples are still in sync with `hello.py`/`hello.js` (`tests/check-samples.mjs`), then deploys `webapp/public/` to GitHub Pages on every push to `main`.
+
+  The editor pane loads the two scripts with their comments stripped, so the program is visible without scrolling past the commentary. `tests/check-samples.mjs` owns that stripping rule, and both generates the copies and checks them:
+
+  ```sh
+  node tests/check-samples.mjs          # verify (what CI runs)
+  node tests/check-samples.mjs --write  # regenerate after editing either script
+  ```
 - `.github/workflows/docker.yml` — builds the Docker image (amd64 + arm64) and publishes it to GHCR.

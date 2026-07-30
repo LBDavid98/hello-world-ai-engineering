@@ -1,7 +1,8 @@
 """Assignment 1 — Hello World with personal flair (JHU AI Engineering).
 
 Run locally with `python3 hello.py`, or live in the browser playground
-linked from the README (where this exact file is pre-loaded).
+linked from the README, which pre-loads this code into its editor with the
+comments stripped out — so the program is visible without scrolling.
 
 This triple-quoted block is a "docstring": Python keeps it as the module's
 documentation instead of treating it as code to execute.
