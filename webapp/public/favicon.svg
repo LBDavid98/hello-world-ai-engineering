@@ -1,4 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- The browser-tab icon: a tiny terminal prompt, drawn as vector shapes so
+       it stays sharp at any size (16px favicon up to a bookmark tile).
+       Colors are copied from the design tokens in styles.css: #101623 is the
+       "bg" token (midnight harbor) and #f0a43c is "amber" (torch amber). CSS
+       variables cannot reach inside an SVG loaded as an icon, so the two
+       values are hardcoded here on purpose.
+       (Token names are spelled without their leading double hyphen above —
+       that sequence is not legal inside an XML comment.) -->
+
+  <!-- Background plate: a full-bleed rounded square. rx="12" is the corner
+       radius, matching the app's soft-cornered panels. -->
   <rect width="64" height="64" rx="12" fill="#101623"/>
+
+  <!-- The prompt glyphs. &gt; is the XML escape for ">" (a bare > would be
+       ambiguous markup). x/y position the text's left edge and baseline. -->
   <text x="10" y="46" font-family="Menlo, monospace" font-size="34" font-weight="bold" fill="#f0a43c">&gt;_</text>
 </svg>

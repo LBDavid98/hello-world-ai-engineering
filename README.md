@@ -40,6 +40,8 @@ The bigger flair is the playground itself (`webapp/`): a two-tab, in-browser cod
 
 All code executes **in your browser** — nothing you type is ever sent to a server. Python runs on [Pyodide](https://pyodide.org) (CPython compiled to WebAssembly); JavaScript runs in an isolated Web Worker with no DOM access. Runaway scripts are stopped by a watchdog timer.
 
+> **New to code?** [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) is a plain-English tour of every file in this repository and how they fit together — no programming background assumed.
+
 ## Security notes
 
 - **No server-side code execution.** The server (GitHub Pages or nginx) only ever serves static files, so there is no remote-code-execution surface to attack.

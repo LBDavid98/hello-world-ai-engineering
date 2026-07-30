@@ -1,1 +1,6 @@
+# Files git should never track.
+#
+# .DS_Store is a hidden index macOS drops into every folder you open in
+# Finder. It holds icon positions and view settings — junk for anyone else
+# cloning this repo, so it stays out of version control.
 .DS_Store

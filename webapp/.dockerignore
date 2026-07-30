@@ -1,2 +1,9 @@
+# Files excluded from the Docker build context — the snapshot of webapp/ that
+# gets handed to the builder before any Dockerfile line runs. Keeping macOS's
+# .DS_Store files out means they can never be copied into the image by
+# `COPY public/`, and never end up served as a public URL.
+#
+# The first pattern matches .DS_Store at the top of webapp/; the second
+# matches it inside any subdirectory (public/, public/fonts/, and so on).
 .DS_Store
 **/.DS_Store
